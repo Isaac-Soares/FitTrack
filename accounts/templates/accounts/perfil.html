@@ -1,0 +1,17 @@
+<h1>Perfil de {{ user.username }}</h1>
+
+<form method="post">
+  {% csrf_token %}
+  <label>Peso (kg):</label>
+  <input type="number" step="0.1" name="peso" value="{{ perfil.peso|default_if_none:'' }}">
+
+  <label>Altura (m):</label>
+  <input type="number" step="0.01" name="altura" value="{{ perfil.altura|default_if_none:'' }}">
+
+  <label>Objetivo:</label>
+  <input type="text" name="objetivo" value="{{ perfil.objetivo }}">
+
+  <button type="submit">Salvar</button>
+</form>
+
+<a href="{% url 'logout' %}">Sair</a>
