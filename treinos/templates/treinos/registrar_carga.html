@@ -1,0 +1,51 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}Registrar Carga - FitTrack{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Registrar Evolução de Carga</h1>
+
+    {% if erro %}
+        <div class="erro">{{ erro }}</div>
+    {% endif %}
+
+    {% if exercicios %}
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="exercicio_id">Exercício</label>
+                <select id="exercicio_id" name="exercicio_id" required>
+                    <option value="">Selecione um exercício</option>
+                    {% for exercicio in exercicios %}
+                        <option value="{{ exercicio.id }}">
+                            {{ exercicio.nome }} ({{ exercicio.grupo_muscular }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label for="carga_kg">Carga (kg)</label>
+                    <input id="carga_kg" name="carga_kg" type="number" min="0" step="0.5" required>
+                </div>
+
+                <div class="field">
+                    <label for="data">Data (deixe vazio para hoje)</label>
+                    <input id="data" name="data" type="date">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn">Salvar Registro</button>
+                <a href="{% url 'treinos:progresso' %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    {% else %}
+        <p class="muted">Cadastre um treino e adicione pelo menos um exercício antes de registrar cargas.</p>
+        <a href="{% url 'treinos:lista' %}" class="btn">Ir para Meus Treinos</a>
+    {% endif %}
+</div>
+{% endblock %}

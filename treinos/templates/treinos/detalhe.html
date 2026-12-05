@@ -1,0 +1,83 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}{{ rotina.nome }} - FitTrack{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="row" style="justify-content: space-between; align-items: center;">
+        <div>
+            <h1 style="margin-bottom: 4px;">{{ rotina.nome }}</h1>
+            <span class="muted">Dia planejado: {{ rotina.dia_semana }}</span>
+        </div>
+        <div class="actions" style="margin: 0;">
+            <a href="{% url 'treinos:adicionar_exercicio' rotina.id %}" class="btn">Adicionar Exercício</a>
+            <a href="{% url 'treinos:editar' rotina.id %}" class="btn btn-secondary">Editar Treino</a>
+            <a href="{% url 'treinos:excluir' rotina.id %}" class="btn btn-danger">Excluir Treino</a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Exercícios da Rotina</h2>
+
+    {% if itens_com_evolucao %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Exercício</th>
+                    <th>Grupo Muscular</th>
+                    <th>Séries x Reps</th>
+                    <th>Carga Atual</th>
+                    <th>Carga Máxima</th>
+                    <th>Evolução</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in itens_com_evolucao %}
+                    <tr>
+                        <td>{{ entry.item.exercicio.nome }}</td>
+                        <td>{{ entry.item.exercicio.grupo_muscular }}</td>
+                        <td>{{ entry.item.series }}x{{ entry.item.repeticoes }}</td>
+                        <td>
+                            {% if entry.evolucao.carga_atual is not None %}
+                                {{ entry.evolucao.carga_atual }} kg
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if entry.evolucao.carga_maxima is not None %}
+                                {{ entry.evolucao.carga_maxima }} kg
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if entry.evolucao.total_registros >= 2 %}
+                                {{ entry.evolucao.variacao_kg }} kg ({{ entry.evolucao.variacao_percentual }}%)
+                            {% elif entry.evolucao.total_registros == 1 %}
+                                1 registro
+                            {% else %}
+                                Sem registros
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'treinos:editar_exercicio' entry.item.id %}">Editar</a>
+                            |
+                            <a href="{% url 'treinos:remover_exercicio' entry.item.id %}">Remover</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="muted">Nenhum exercício cadastrado nesta rotina ainda.</p>
+    {% endif %}
+
+    <div class="actions">
+        <a href="{% url 'treinos:registrar_carga' %}" class="btn btn-secondary">Registrar Nova Carga</a>
+        <a href="{% url 'treinos:lista' %}" class="btn btn-secondary">Voltar para Meus Treinos</a>
+    </div>
+</div>
+{% endblock %}
