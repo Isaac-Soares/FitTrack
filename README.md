@@ -1,4 +1,4 @@
-# 🏋️‍♂️ FitTrack
+# FitTrack
 
 **FitTrack** é uma plataforma web para monitorização de treinos, evolução física e gestão de atividades em clubes desportivos. 
 
@@ -26,7 +26,7 @@ Muitos praticantes de exercício físico enfrentam dificuldades para manter um r
 
 ## 🚀 Instruções para Configuração e Execução Local
 1. Clone este repositório:
-   `git clone [URL_DO_SEU_REPOSITORIO]`
+   `git clone https://github.com/Isaac-Soares/FitTrack/`
 2. Crie e ative o ambiente virtual:
    `python -m venv venv`
    * Windows: `venv\Scripts\activate`
@@ -51,4 +51,4 @@ O projeto requer a configuração das seguintes variáveis de ambiente no fichei
 * **Documentação da API REST:** *(A ser definido na Fase 2)*
 
 ## 📄 Licença
-Este projeto foi desenvolvido para fins académicos e tem licenciamento livre.
+Este projeto foi desenvolvido para fins acadêmicos e tem licenciamento livre.

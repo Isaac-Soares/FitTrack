@@ -1,0 +1,72 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}Adicionar Exercício - FitTrack{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Adicionar Exercício em {{ rotina.nome }}</h1>
+
+    {% if erro %}
+        <div class="erro">{{ erro }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="field">
+            <label for="exercicio_id">Escolher exercício já cadastrado (opcional)</label>
+            <select id="exercicio_id" name="exercicio_id">
+                <option value="">Cadastrar novo exercício abaixo</option>
+                {% for exercicio in exercicios_disponiveis %}
+                    <option value="{{ exercicio.id }}">
+                        {{ exercicio.nome }} ({{ exercicio.grupo_muscular }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <hr>
+
+        <div class="row">
+            <div class="field">
+                <label for="nome_exercicio">Nome do novo exercício</label>
+                <input id="nome_exercicio" name="nome_exercicio" type="text" placeholder="Ex: Supino Reto">
+            </div>
+
+            <div class="field">
+                <label for="grupo_muscular">Grupo muscular</label>
+                <input id="grupo_muscular" name="grupo_muscular" type="text" placeholder="Ex: Peito">
+            </div>
+
+            <div class="field">
+                <label for="wger_id">ID Wger (opcional)</label>
+                <input id="wger_id" name="wger_id" type="number" min="1">
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="row">
+            <div class="field">
+                <label for="series">Séries</label>
+                <input id="series" name="series" type="number" min="1" value="3" required>
+            </div>
+
+            <div class="field">
+                <label for="repeticoes">Repetições</label>
+                <input id="repeticoes" name="repeticoes" type="number" min="1" value="12" required>
+            </div>
+
+            <div class="field">
+                <label for="carga_kg">Carga inicial em kg (opcional)</label>
+                <input id="carga_kg" name="carga_kg" type="number" min="0" step="0.5" placeholder="Ex: 20">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Adicionar</button>
+            <a href="{% url 'treinos:detalhe' rotina.id %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

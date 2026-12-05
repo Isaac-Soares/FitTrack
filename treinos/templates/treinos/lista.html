@@ -1,0 +1,103 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}Meus Treinos - FitTrack{% endblock %}
+
+{% block content %}
+<div class="row" style="justify-content: space-between; margin-bottom: 16px;">
+    <h1 style="margin: 0;">Meus Treinos</h1>
+    <div class="actions" style="margin: 0;">
+        <a href="{% url 'treinos:criar' %}" class="btn">Novo Treino</a>
+        <a href="{% url 'treinos:progresso' %}" class="btn btn-secondary">Ver Progresso</a>
+    </div>
+</div>
+
+<div class="card">
+    <form method="get" class="row">
+        <div class="field" style="margin-bottom: 0;">
+            <label for="dia_semana">Dia da semana</label>
+            <select id="dia_semana" name="dia_semana">
+                <option value="">Todos</option>
+                {% for valor, rotulo in dias_semana %}
+                    <option value="{{ valor }}" {% if filtro_dia_semana == valor %}selected{% endif %}>
+                        {{ rotulo }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field" style="margin-bottom: 0;">
+            <label for="grupo_muscular">Grupo muscular</label>
+            <input
+                id="grupo_muscular"
+                name="grupo_muscular"
+                type="text"
+                list="grupos-lista"
+                value="{{ filtro_grupo_muscular }}"
+                placeholder="Ex: Peito, Costas"
+            >
+            <datalist id="grupos-lista">
+                {% for grupo in grupos_musculares %}
+                    <option value="{{ grupo }}"></option>
+                {% endfor %}
+            </datalist>
+        </div>
+
+        <div class="actions" style="margin: 0;">
+            <button type="submit" class="btn">Filtrar</button>
+            <a href="{% url 'treinos:lista' %}" class="btn btn-secondary">Limpar</a>
+        </div>
+    </form>
+</div>
+
+{% if mensagem %}
+    <div class="aviso">{{ mensagem }}</div>
+{% endif %}
+
+{% if rotinas %}
+    {% for rotina in rotinas %}
+        <div class="card">
+            <div class="row" style="justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 style="margin-bottom: 4px;">{{ rotina.nome }}</h2>
+                    <span class="muted">Dia: {{ rotina.dia_semana }}</span>
+                </div>
+                <div class="actions" style="margin: 0;">
+                    <a href="{% url 'treinos:detalhe' rotina.id %}" class="btn">Abrir</a>
+                    <a href="{% url 'treinos:editar' rotina.id %}" class="btn btn-secondary">Editar</a>
+                    <a href="{% url 'treinos:excluir' rotina.id %}" class="btn btn-danger">Excluir</a>
+                </div>
+            </div>
+
+            {% with itens=rotina.itens.all %}
+                {% if itens %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Exercício</th>
+                                <th>Grupo Muscular</th>
+                                <th>Séries x Repetições</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in itens %}
+                                <tr>
+                                    <td>{{ item.exercicio.nome }}</td>
+                                    <td>{{ item.exercicio.grupo_muscular }}</td>
+                                    <td>{{ item.series }}x{{ item.repeticoes }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="muted" style="margin-bottom: 0;">Nenhum exercício adicionado nesta rotina.</p>
+                {% endif %}
+            {% endwith %}
+        </div>
+    {% endfor %}
+{% elif not mensagem %}
+    <div class="card">
+        <p class="muted" style="margin-top: 0;">Você ainda não cadastrou nenhuma rotina de treino.</p>
+        <a href="{% url 'treinos:criar' %}" class="btn">Criar primeiro treino</a>
+    </div>
+{% endif %}
+{% endblock %}
