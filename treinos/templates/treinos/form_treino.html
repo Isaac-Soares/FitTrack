@@ -1,0 +1,50 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}{% if rotina %}Editar Treino{% else %}Novo Treino{% endif %} - FitTrack{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{% if rotina %}Editar Treino{% else %}Novo Treino{% endif %}</h1>
+
+    {% if erro %}
+        <div class="erro">{{ erro }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="field">
+            <label for="nome">Nome do treino</label>
+            <input
+                id="nome"
+                name="nome"
+                type="text"
+                value="{{ nome|default:'' }}"
+                placeholder="Ex: Treino A - Peito e Tríceps"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="dia_semana">Dia da semana</label>
+            <select id="dia_semana" name="dia_semana" required>
+                <option value="">Selecione um dia</option>
+                {% for valor, rotulo in dias_semana %}
+                    <option value="{{ valor }}" {% if dia_semana == valor %}selected{% endif %}>
+                        {{ rotulo }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Salvar</button>
+            {% if rotina %}
+                <a href="{% url 'treinos:detalhe' rotina.id %}" class="btn btn-secondary">Cancelar</a>
+            {% else %}
+                <a href="{% url 'treinos:lista' %}" class="btn btn-secondary">Cancelar</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}

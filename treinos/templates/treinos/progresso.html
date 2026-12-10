@@ -1,0 +1,101 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}Meu Progresso - FitTrack{% endblock %}
+
+{% block content %}
+<div class="row" style="justify-content: space-between; margin-bottom: 16px;">
+    <h1 style="margin: 0;">Progresso do Usuário</h1>
+    <div class="actions" style="margin: 0;">
+        <a href="{% url 'treinos:registrar_carga' %}" class="btn">Registrar Carga</a>
+        <a href="{% url 'treinos:rotinas_json' %}" class="btn btn-secondary">Ver JSON das Rotinas</a>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="metric">
+        <span>Rotinas Cadastradas</span>
+        <strong>{{ progresso.total_rotinas }}</strong>
+    </div>
+    <div class="metric">
+        <span>Exercícios Planejados</span>
+        <strong>{{ progresso.total_exercicios_planejados }}</strong>
+    </div>
+    <div class="metric">
+        <span>Registros de Carga</span>
+        <strong>{{ progresso.total_registros_carga }}</strong>
+    </div>
+    <div class="metric">
+        <span>Evolução Média de Carga</span>
+        <strong>{{ progresso.progresso_medio_percentual }}%</strong>
+    </div>
+</div>
+
+{% if progresso.perfil %}
+    <div class="card">
+        <h2>Resumo do Perfil</h2>
+        <p class="muted" style="margin-bottom: 0;">
+            Peso: <strong>{{ progresso.perfil.peso|default:"-" }} kg</strong> |
+            Altura: <strong>{{ progresso.perfil.altura|default:"-" }}</strong> |
+            IMC: <strong>{{ progresso.imc|default:"-" }}</strong> |
+            Objetivo: <strong>{{ progresso.perfil.objetivo|default:"Não informado" }}</strong>
+        </p>
+    </div>
+{% endif %}
+
+<div class="card">
+    <h2>Evolução por Exercício</h2>
+
+    {% if progresso.evolucao_por_exercicio %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Exercício</th>
+                    <th>Grupo Muscular</th>
+                    <th>Inicial</th>
+                    <th>Atual</th>
+                    <th>Máxima</th>
+                    <th>Variação</th>
+                    <th>Registros</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in progresso.evolucao_por_exercicio %}
+                    <tr>
+                        <td>{{ item.exercicio.nome }}</td>
+                        <td>{{ item.exercicio.grupo_muscular }}</td>
+                        <td>{{ item.carga_inicial }} kg</td>
+                        <td>{{ item.carga_atual }} kg</td>
+                        <td>{{ item.carga_maxima }} kg</td>
+                        <td>{{ item.variacao_kg }} kg ({{ item.variacao_percentual }}%)</td>
+                        <td>{{ item.total_registros }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% for item in progresso.evolucao_por_exercicio %}
+            <hr>
+            <h3>{{ item.exercicio.nome }} — Histórico</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Carga</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registro in item.historico %}
+                        <tr>
+                            <td>{{ registro.data|date:"d/m/Y" }}</td>
+                            <td>{{ registro.carga_kg }} kg</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endfor %}
+    {% else %}
+        <p class="muted">Nenhum registro de carga encontrado ainda.</p>
+        <a href="{% url 'treinos:registrar_carga' %}" class="btn">Fazer primeiro registro</a>
+    {% endif %}
+</div>
+{% endblock %}

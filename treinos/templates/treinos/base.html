@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FitTrack{% endblock %}</title>
+
+    <!-- Fonte Inter (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Nosso CSS (treinos/static/treinos/css/style.css) -->
+    <link rel="stylesheet" href="{% static 'treinos/css/style.css' %}">
+</head>
+
+<body>
+    <header>
+        <a href="{% url 'home' %}" class="logo">
+            <img src="{% static 'treinos/img/logo.svg' %}" alt="Logo do FitTrack" class="logo-img">
+            <span>Fit<strong>Track</strong></span>
+        </a>
+
+        <nav aria-label="Principal">
+            {% if user.is_authenticated %}
+                <a href="{% url 'treinos:lista' %}" {% if request.resolver_match.url_name == 'lista' %}class="ativo"{% endif %}>Meus Treinos</a>
+                <a href="{% url 'treinos:criar' %}" {% if request.resolver_match.url_name == 'criar' %}class="ativo"{% endif %}>Novo Treino</a>
+                <a href="{% url 'treinos:registrar_carga' %}" {% if request.resolver_match.url_name == 'registrar_carga' %}class="ativo"{% endif %}>Registrar Carga</a>
+                <a href="{% url 'treinos:progresso' %}" {% if request.resolver_match.url_name == 'progresso' %}class="ativo"{% endif %}>Progresso</a>
+                <a href="{% url 'treinos:relatorio' %}" {% if request.resolver_match.url_name == 'relatorio' %}class="ativo"{% endif %}>Relatório</a>
+                <a href="{% url 'perfil' %}" {% if request.resolver_match.url_name == 'perfil' %}class="ativo"{% endif %}>Perfil</a>
+                <a href="{% url 'logout' %}">Sair</a>
+            {% else %}
+                <a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}class="ativo"{% endif %}>Entrar</a>
+                <a href="{% url 'cadastro' %}" {% if request.resolver_match.url_name == 'cadastro' %}class="ativo"{% endif %}>Criar conta</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% include "treinos/messages.html" %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>FitTrack &middot; Projeto acadêmico de Desenvolvimento Web</p>
+    </footer>
+</body>
+
+</html>

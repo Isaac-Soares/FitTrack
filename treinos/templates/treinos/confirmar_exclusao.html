@@ -1,0 +1,28 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}Confirmar Exclusão - FitTrack{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Confirmar Exclusão</h1>
+
+    {% if item %}
+        <p>
+            Tem certeza de que deseja remover o exercício
+            <strong>{{ item.exercicio.nome }}</strong>
+            da rotina <strong>{{ rotina.nome }}</strong>?
+        </p>
+    {% else %}
+        <p>
+            Tem certeza de que deseja excluir a rotina
+            <strong>{{ rotina.nome }}</strong> ({{ rotina.dia_semana }})?
+        </p>
+    {% endif %}
+
+    <form method="post" class="actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmar</button>
+        <a href="{% url 'treinos:detalhe' rotina.id %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

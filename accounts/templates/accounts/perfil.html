@@ -1,0 +1,36 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}Perfil - FitTrack{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 520px;">
+    <h1>Perfil de {{ user.username }}</h1>
+    <p class="muted">Esses dados são usados para calcular o seu IMC na tela de progresso.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="field">
+                <label for="peso">Peso (kg)</label>
+                <input id="peso" type="number" step="0.1" min="0" name="peso" value="{{ perfil.peso|default_if_none:'' }}">
+            </div>
+
+            <div class="field">
+                <label for="altura">Altura (m)</label>
+                <input id="altura" type="number" step="0.01" min="0" name="altura" placeholder="Ex: 1.75" value="{{ perfil.altura|default_if_none:'' }}">
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="objetivo">Objetivo</label>
+            <input id="objetivo" type="text" name="objetivo" placeholder="Ex: Ganhar massa muscular" value="{{ perfil.objetivo }}">
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Salvar</button>
+            <a href="{% url 'treinos:lista' %}" class="btn btn-secondary">Voltar para Meus Treinos</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

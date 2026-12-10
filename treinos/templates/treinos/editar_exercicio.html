@@ -1,0 +1,35 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}Editar Exercício - FitTrack{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Editar {{ item.exercicio.nome }}</h1>
+    <p class="muted">Rotina: {{ rotina.nome }} ({{ rotina.dia_semana }})</p>
+
+    {% if erro %}
+        <div class="erro">{{ erro }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="field">
+                <label for="series">Séries</label>
+                <input id="series" name="series" type="number" min="1" value="{{ item.series }}" required>
+            </div>
+
+            <div class="field">
+                <label for="repeticoes">Repetições</label>
+                <input id="repeticoes" name="repeticoes" type="number" min="1" value="{{ item.repeticoes }}" required>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Salvar</button>
+            <a href="{% url 'treinos:detalhe' rotina.id %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

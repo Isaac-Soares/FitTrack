@@ -1,0 +1,428 @@
+/* ---------- Cores ---------- */
+:root {
+    --fundo: #121212;
+    --cartao: #1e1e1e;
+    --cartao-2: #2a2a2a;
+    --borda: #333333;
+    --texto: #f3f4f6;
+    --texto-suave: #9ca3af;
+    --laranja: #ff6a00;
+    --laranja-escuro: #e05d00;
+    --vermelho: #dc2626;
+}
+
+/* ---------- Regras gerais ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--laranja);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+h2 {
+    font-size: 1.3rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--borda);
+    margin: 1.4rem 0;
+}
+
+.muted {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+/* ---------- Cabeçalho e menu ---------- */
+header {
+    background: #0a0a0a;
+    border-bottom: 1px solid var(--borda);
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+.logo-img {
+    width: 36px;
+    height: 36px;
+}
+
+.logo strong {
+    color: var(--laranja);
+}
+
+nav {
+    display: flex;
+    gap: 0.4rem 1.2rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+nav a {
+    color: #d1d5db;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* link da página em que o usuário está */
+nav a.ativo {
+    color: var(--laranja);
+    border-bottom-color: var(--laranja);
+}
+
+/* ---------- Conteúdo e rodapé ---------- */
+main {
+    max-width: 1000px;
+    width: 92%;
+    margin: 2rem auto;
+}
+
+footer {
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    padding: 1.5rem 1rem 2rem;
+}
+
+/* ---------- Cartões e métricas ---------- */
+.card {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.5rem;
+}
+
+/* grid: várias colunas que se ajustam ao tamanho da tela */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.metric {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 1.2rem;
+}
+
+.metric span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    margin-bottom: 4px;
+}
+
+.metric strong {
+    font-size: 1.9rem;
+    color: var(--laranja);
+}
+
+/* ---------- Formulários ---------- */
+label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    font-family: inherit;
+    background: var(--cartao-2);
+    color: var(--texto);
+    border: 1px solid #444444;
+    border-radius: 8px;
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--laranja);
+}
+
+.field {
+    margin-bottom: 1.2rem;
+}
+
+/* row: campos lado a lado (flexbox); no celular quebram de linha */
+.row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.row .field {
+    flex: 1;
+    min-width: 160px;
+}
+
+.actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+    cursor: pointer;
+    display: inline-block;
+    padding: 0.65rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: var(--laranja);
+    color: #ffffff;
+}
+
+.btn:hover {
+    background: var(--laranja-escuro);
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background: #3a3a3a;
+    color: #f3f4f6;
+}
+
+.btn-secondary:hover {
+    background: #4a4a4a;
+}
+
+.btn-danger {
+    background: var(--vermelho);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+/* ---------- Mensagens (sucesso, erro, aviso) ---------- */
+.messages {
+    margin-bottom: 1.3rem;
+}
+
+.alert,
+.erro,
+.aviso,
+.sucesso {
+    padding: 0.8rem 1.1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.alert-success,
+.sucesso {
+    background: #12301d;
+    color: #86efac;
+    border: 1px solid #166534;
+}
+
+.alert-error,
+.erro {
+    background: #3b1515;
+    color: #fca5a5;
+    border: 1px solid #7f1d1d;
+}
+
+.alert-warning,
+.aviso {
+    background: #3a2c0d;
+    color: #fcd34d;
+    border: 1px solid #78560f;
+}
+
+/* ---------- Tabelas ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.7rem 0.6rem;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--borda);
+}
+
+th {
+    background: var(--cartao-2);
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+tfoot td {
+    font-weight: 700;
+    color: var(--laranja);
+}
+
+/* ---------- Página inicial ---------- */
+.hero {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+}
+
+.hero h1 span {
+    color: var(--laranja);
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 1.8rem;
+    color: var(--texto-suave);
+    font-size: 1.1rem;
+}
+
+.hero .actions {
+    justify-content: center;
+}
+
+.destaque h3 {
+    color: var(--laranja);
+    margin-bottom: 0.4rem;
+}
+
+.destaque p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+/* ---------- Celular (telas até 700px) ---------- */
+@media (max-width: 700px) {
+    header {
+        padding: 0.8rem 1rem;
+    }
+
+    main {
+        margin: 1.2rem auto;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    /* a tabela rola para o lado em vez de estourar a tela */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* ---------- Impressão (usada no relatório) ---------- */
+@media print {
+
+    header,
+    footer,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .card,
+    .metric {
+        background: #ffffff;
+        border: 1px solid #cccccc;
+    }
+
+    th {
+        background: #eeeeee;
+        color: #000000;
+    }
+
+    td,
+    th {
+        border-bottom: 1px solid #cccccc;
+    }
+
+    .metric strong,
+    .muted,
+    tfoot td {
+        color: #000000;
+    }
+}
