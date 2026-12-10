@@ -1,17 +1,36 @@
-<h1>Perfil de {{ user.username }}</h1>
+{% extends "treinos/base.html" %}
 
-<form method="post">
-  {% csrf_token %}
-  <label>Peso (kg):</label>
-  <input type="number" step="0.1" name="peso" value="{{ perfil.peso|default_if_none:'' }}">
+{% block title %}Perfil - FitTrack{% endblock %}
 
-  <label>Altura (m):</label>
-  <input type="number" step="0.01" name="altura" value="{{ perfil.altura|default_if_none:'' }}">
+{% block content %}
+<div class="card" style="max-width: 520px;">
+    <h1>Perfil de {{ user.username }}</h1>
+    <p class="muted">Esses dados são usados para calcular o seu IMC na tela de progresso.</p>
 
-  <label>Objetivo:</label>
-  <input type="text" name="objetivo" value="{{ perfil.objetivo }}">
+    <form method="post">
+        {% csrf_token %}
 
-  <button type="submit">Salvar</button>
-</form>
+        <div class="row">
+            <div class="field">
+                <label for="peso">Peso (kg)</label>
+                <input id="peso" type="number" step="0.1" min="0" name="peso" value="{{ perfil.peso|default_if_none:'' }}">
+            </div>
 
-<a href="{% url 'logout' %}">Sair</a>
+            <div class="field">
+                <label for="altura">Altura (m)</label>
+                <input id="altura" type="number" step="0.01" min="0" name="altura" placeholder="Ex: 1.75" value="{{ perfil.altura|default_if_none:'' }}">
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="objetivo">Objetivo</label>
+            <input id="objetivo" type="text" name="objetivo" placeholder="Ex: Ganhar massa muscular" value="{{ perfil.objetivo }}">
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Salvar</button>
+            <a href="{% url 'treinos:lista' %}" class="btn btn-secondary">Voltar para Meus Treinos</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "treinos/base.html" %}
+
+{% block title %}FitTrack - Seu treino, sua evolução{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Seu treino, sua <span>evolução</span>, num só lugar.</h1>
+    <p>
+        O FitTrack ajuda quem treina a montar suas rotinas, registrar as cargas
+        e acompanhar o progresso, sem papel e sem planilha.
+    </p>
+    <div class="actions">
+        {% if user.is_authenticated %}
+            <a href="{% url 'treinos:lista' %}" class="btn">Meus Treinos</a>
+            <a href="{% url 'treinos:progresso' %}" class="btn btn-secondary">Ver Progresso</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn">Entrar</a>
+            <a href="{% url 'cadastro' %}" class="btn btn-secondary">Criar conta</a>
+        {% endif %}
+    </div>
+</section>
+
+<div class="grid">
+    <div class="card destaque">
+        <h3>Monte seus treinos</h3>
+        <p>Crie rotinas por dia da semana e adicione exercícios com séries e repetições.</p>
+    </div>
+    <div class="card destaque">
+        <h3>Registre suas cargas</h3>
+        <p>Anote o peso levantado em cada exercício e guarde todo o histórico.</p>
+    </div>
+    <div class="card destaque">
+        <h3>Veja seu progresso</h3>
+        <p>Compare a carga inicial com a atual e veja o quanto você evoluiu.</p>
+    </div>
+    <div class="card destaque">
+        <h3>Encontre rápido</h3>
+        <p>Filtre seus treinos por dia da semana ou por grupo muscular.</p>
+    </div>
+</div>
+{% endblock %}

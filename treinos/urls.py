@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from . import relatorios
 
 app_name = 'treinos'
 
@@ -7,6 +8,7 @@ urlpatterns = [
     path('', views.lista_treinos, name='lista'),
     path('novo/', views.criar_treino, name='criar'),
     path('progresso/', views.progresso, name='progresso'),
+    path('relatorio/', relatorios.relatorio, name='relatorio'),
     path('carga/registrar/', views.registrar_carga, name='registrar_carga'),
     path('api/rotinas/', views.rotinas_json, name='rotinas_json'),
     path('<int:rotina_id>/', views.detalhe_treino, name='detalhe'),
