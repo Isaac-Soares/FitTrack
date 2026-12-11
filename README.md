@@ -3,13 +3,12 @@
 **FitTrack** é uma plataforma web para monitorização de treinos, evolução física e gestão de atividades em clubes desportivos. 
 
 ## 🎯 Problema e Público-Alvo
-Muitos praticantes de exercício físico enfrentam dificuldades para manter um registo unificado da sua progressão de cargas e frequência desportiva. O público-alvo do sistema são os frequentadores de ginásios, atletas amadores e membros de clubes que necessitam de centralizar a sua evolução física, deixando de depender de anotações em papel ou aplicações fragmentadas.
+Muitos praticantes de exercício físico enfrentam dificuldades para manter um registo unificado da sua progressão de cargas e frequência desportiva. O público-alvo do sistema são os frequentadores de ginásios e de academias, atletas amadores e membros de clubes que necessitam de centralizar a sua evolução física, deixando de depender de anotações em papel ou aplicações fragmentadas.
 
 ## ✨ Principais Funcionalidades
 - **Cadastro:** Criação de rotinas de treino, registo de exercícios, evolução de cargas e histórico de presenças nos locais de atividade (como por exemplo, a rotina de musculação na Smart Fit ou as idas ao Minas Brasília Tênis Clube).
 - **Busca:** Pesquisa de treinos filtrados por grupo muscular, dia da semana ou duração.
 - **Relatórios:** Exportação do volume total de carga levantada por mês e estatísticas de frequência do utilizador.
-- **Integração de API Externa:** Consumo da base de dados *Wger REST API* para pré-carregar instruções detalhadas e nomes padrão de exercícios.
 - **API REST Própria:** Endpoint JSON que permite aos *personal trainers* consultarem, de forma remota, a rotina semanal de um aluno específico.
 
 ## 👥 Integrantes do Grupo
@@ -22,7 +21,7 @@ Muitos praticantes de exercício físico enfrentam dificuldades para manter um r
 - **Framework Web:** Django
 - **API:** Django REST Framework
 - **Base de Dados:** SQLite (Desenvolvimento) / PostgreSQL (Produção)
-- **Frontend:** HTML5, CSS3, JavaScript e Django Templates
+- **Frontend:** HTML5, CSS3, JavaScript e Django Templates Jinja2
 
 ## 🚀 Instruções para Configuração e Execução Local
 1. Clone este repositório:
@@ -48,7 +47,6 @@ O projeto requer a configuração das seguintes variáveis de ambiente no fichei
 ## 🔗 Links Úteis e Situação Atual
 - **Situação Atual:** Aplicação publicada em produção (Vercel + PostgreSQL).
 - **Link da Aplicação Publicada:** [https://fit-track-six-navy.vercel.app](https://fit-track-six-navy.vercel.app)
-- **Documentação da API REST:** *(A ser definido na Fase 2)*
 
 ## 📄 Licença
 Este projeto foi desenvolvido para fins acadêmicos e tem licenciamento livre.
