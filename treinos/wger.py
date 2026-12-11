@@ -1,9 +1,6 @@
 """Integração com a API pública do wger (https://wger.de/api/v2/).
 
-Importa o catálogo de exercícios do wger para a tabela Exercicio.
-A leitura não exige autenticação. Toda requisição tem timeout de 5 segundos;
-se a API falhar, levantamos WgerIndisponivel e o sistema continua
-funcionando com os exercícios já cadastrados (ou cadastro manual).
+
 """
 import requests
 
@@ -12,7 +9,7 @@ from .models import Exercicio
 WGER_BASE_URL = 'https://wger.de/api/v2'
 TIMEOUT_SEGUNDOS = 5
 POR_PAGINA = 100
-MAX_PAGINAS = 5  # até 500 exercícios; evita importação infinita
+MAX_PAGINAS = 5
 ID_IDIOMA_PT = 7
 ID_IDIOMA_EN = 2
 MSG_INDISPONIVEL = (
@@ -33,7 +30,7 @@ CATEGORIAS_PT = {
 
 
 class WgerIndisponivel(Exception):
-    """A API do wger não respondeu ou respondeu algo inválido."""
+    pass
 
 
 def _get(url, params=None):
@@ -49,7 +46,6 @@ def _get(url, params=None):
 
 
 def _escolher_nome(traducoes):
-    """Prefere o nome em português, depois inglês."""
     for idioma in (ID_IDIOMA_PT, ID_IDIOMA_EN):
         for t in traducoes:
             if t.get('language') == idioma and t.get('name'):
@@ -58,7 +54,6 @@ def _escolher_nome(traducoes):
 
 
 def buscar_catalogo():
-    """Baixa os exercícios do wger e devolve lista de dicts simples."""
     exercicios = []
     url = f'{WGER_BASE_URL}/exerciseinfo/'
     params = {'limit': POR_PAGINA}
@@ -81,7 +76,6 @@ def buscar_catalogo():
 
 
 def importar_exercicios():
-    """Cria/atualiza os exercícios do wger no banco. Retorna (criados, atualizados)."""
     criados = atualizados = 0
     for item in buscar_catalogo():
         _, criado = Exercicio.objects.update_or_create(
@@ -96,7 +90,6 @@ def importar_exercicios():
 
 
 def garantir_catalogo():
-    """Se ainda não há exercícios do wger no banco, tenta importar. Nunca quebra a tela."""
     if Exercicio.objects.filter(wger_id__isnull=False).exists():
         return
     try:
