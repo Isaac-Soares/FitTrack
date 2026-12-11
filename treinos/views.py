@@ -4,6 +4,7 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from .models import EvolucaoCarga, Exercicio, RotinaExercicio, RotinaTreino
+from .wger import garantir_catalogo
 from .services import calcular_evolucao_exercicio, calcular_progresso_usuario
 
 
@@ -162,6 +163,7 @@ def excluir_treino(request, rotina_id):
 @login_required
 def adicionar_exercicio_rotina(request, rotina_id):
     rotina = get_object_or_404(RotinaTreino, pk=rotina_id, usuario=request.user)
+    garantir_catalogo()
     exercicios_disponiveis = Exercicio.objects.all()
 
     if request.method == 'POST':
@@ -274,6 +276,7 @@ def remover_exercicio_rotina(request, item_id):
 
 @login_required
 def registrar_carga(request):
+    garantir_catalogo()
     exercicios = Exercicio.objects.all()
 
     if request.method == 'POST':

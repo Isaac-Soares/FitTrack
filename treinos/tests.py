@@ -96,3 +96,49 @@ class TreinosBackendTests(TestCase):
         self.assertEqual(payload['usuario'], 'tales')
         self.assertEqual(len(payload['rotinas']), 1)
         self.assertEqual(payload['rotinas'][0]['exercicios'][0]['nome'], 'Supino Reto')
+
+class WgerImportacaoTests(TestCase):
+    RESPOSTA = {
+        'next': None,
+        'results': [
+            {'id': 73, 'category': {'id': 11, 'name': 'Chest'},
+             'translations': [{'language': 2, 'name': 'Bench Press'}]},
+            {'id': 74, 'category': {'id': 9, 'name': 'Legs'},
+             'translations': [{'language': 2, 'name': 'Squat'}, {'language': 7, 'name': 'Agachamento'}]},
+            {'id': 75, 'category': {'id': 9, 'name': 'Legs'}, 'translations': []},
+        ],
+    }
+
+    def _falso(self, dados):
+        from unittest import mock
+        r = mock.Mock()
+        r.raise_for_status.return_value = None
+        r.json.return_value = dados
+        return mock.patch('treinos.wger.requests.get', return_value=r)
+
+    def test_importa_exercicios(self):
+        from .wger import importar_exercicios
+        with self._falso(self.RESPOSTA):
+            criados, atualizados = importar_exercicios()
+            self.assertEqual((criados, atualizados), (2, 0))
+            self.assertEqual(importar_exercicios(), (0, 2))  # sem duplicar
+        self.assertEqual(Exercicio.objects.get(wger_id=74).nome, 'Agachamento')
+        self.assertEqual(Exercicio.objects.get(wger_id=73).grupo_muscular, 'Peito')
+
+    def test_api_fora_do_ar_nao_quebra_tela(self):
+        from unittest import mock
+        import requests
+        usuario = User.objects.create_user(username='w', password='x')
+        rotina = RotinaTreino.objects.create(usuario=usuario, nome='A', dia_semana='Segunda')
+        self.client.login(username='w', password='x')
+        with mock.patch('treinos.wger.requests.get', side_effect=requests.Timeout):
+            r = self.client.get(reverse('treinos:adicionar_exercicio', args=[rotina.id]))
+        self.assertEqual(r.status_code, 200)
+
+    def test_tela_importa_catalogo_vazio(self):
+        usuario = User.objects.create_user(username='w2', password='x')
+        rotina = RotinaTreino.objects.create(usuario=usuario, nome='A', dia_semana='Segunda')
+        self.client.login(username='w2', password='x')
+        with self._falso(self.RESPOSTA):
+            r = self.client.get(reverse('treinos:adicionar_exercicio', args=[rotina.id]))
+        self.assertContains(r, 'Agachamento')
